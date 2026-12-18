@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CardFrame } from "@/components/card-frame";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { ProjectCard } from "@/components/project-card";
-import { RewardIcons } from "@/components/reward-icons";
+import { RewardIcons, RewardFamilyIcon } from "@/components/reward-icons";
 import { ProjectPathAccentBg } from "@/components/project-path-accent-bg";
 import { SiteShell } from "@/components/site-shell";
-import { getProjectAccentRingColor, getProjectProgressGradient } from "@/lib/path-accents";
-import { getAllSlugs, getProjectBySlug, PROJECTS } from "@/lib/projects";
+import { getProjectAccentRingShadow, getProjectProgressGradient } from "@/lib/path-accents";
+import { getStatusChipClass, IMPACT_CHIP_CLASSES, MEASURE_STANDARD } from "@/lib/design-tokens";
+import { getAllSlugs, getProjectBySlug, getProjectRewardSkus, PROJECTS } from "@/lib/projects";
+import { getIssuerLabel, getLimitLabel, getRewardEntry, getRewardFamily } from "@/lib/reward-catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,9 +20,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  if (!project) return { title: "Project · Foundry" };
+  if (!project) return { title: "Project" };
   return {
-    title: `${project.name} · Community Foundry`,
+    title: project.name,
     description: project.shortGoal,
   };
 }
@@ -31,57 +34,66 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   const pct = Math.min(100, Math.round((project.raisedSui / Math.max(1, project.targetSui)) * 100));
   const related = PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 3);
-  const pathRing = getProjectAccentRingColor(project.pathSlugs);
+  const pathRingShadow = getProjectAccentRingShadow(project.pathSlugs);
   const progressGrad = getProjectProgressGradient(project.pathSlugs);
 
   return (
     <SiteShell>
-      <article className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <nav className="text-sm text-zinc-500" aria-label="Breadcrumb">
+      <article className={`${MEASURE_STANDARD} py-10`}>
+        <nav className="text-sm text-ink-muted" aria-label="Breadcrumb">
           <Link
             href="/projects"
-            className="hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-ember)]"
+            className="hover:text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-accent)]"
           >
             Projects
           </Link>
           <span className="mx-2" aria-hidden>
             /
           </span>
-          <span className="text-zinc-300">{project.name}</span>
+          <span className="text-ink-secondary">{project.name}</span>
         </nav>
 
-        <header
-          className={`relative mt-6 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 ring-1 ring-inset ${pathRing ? "ring-transparent" : "ring-white/5"}`}
-          style={pathRing ? { boxShadow: `inset 0 0 0 1px ${pathRing}` } : undefined}
+        <CardFrame
+          as="header"
+          flush
+          className="mt-6"
+          ring={pathRingShadow}
+          wash={<ProjectPathAccentBg pathSlugs={project.pathSlugs} opacityClass="opacity-35" />}
         >
-          <ProjectPathAccentBg pathSlugs={project.pathSlugs} opacityClass="opacity-35" />
-          <div className="relative z-[1]">
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300">
-              {project.category}
-            </span>
-            <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200">
-              {project.status}
-            </span>
-            <span className="rounded-full border border-sky-500/20 bg-sky-500/10 px-3 py-1 text-xs text-sky-200">
-              {project.impact}
-            </span>
+          <div className="px-5 py-6 sm:px-8 sm:py-8">
+            <div className="flex flex-wrap gap-2">
+              <span className="rounded-full border border-line-default bg-surface-raised px-3 py-1 text-xs text-ink-secondary">
+                {project.category}
+              </span>
+              <span className={`rounded-full border px-3 py-1 text-xs ${getStatusChipClass(project.status)}`}>
+                {project.status}
+              </span>
+              <span className={`rounded-full border px-3 py-1 text-xs ${IMPACT_CHIP_CLASSES}`}>
+                {project.impact}
+              </span>
+            </div>
+            <h1 className="mt-4 font-[family-name:var(--font-display)] text-2xl text-ink-primary sm:text-3xl">
+              {project.name}
+            </h1>
+            <p className="mt-3 max-w-3xl text-lg text-ink-secondary">{project.shortGoal}</p>
+            <p className="mt-4 text-sm text-ink-muted">Last updated {project.updatedAt}</p>
           </div>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl text-white sm:text-5xl">{project.name}</h1>
-          <p className="mt-3 text-lg text-zinc-400">{project.shortGoal}</p>
-          <p className="mt-4 text-sm text-zinc-500">Last updated {project.updatedAt}</p>
-          </div>
-        </header>
+        </CardFrame>
 
-        <section id="contribute" className="mt-10 scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-          <h2 className="font-[family-name:var(--font-display)] text-xl text-white">Funding</h2>
-          <p className="mt-2 text-sm text-zinc-400">
-            Target and raised values are illustrative in Phase 1. Live wallet balance and explorer links arrive with
-            platform integration.
+        <CardFrame as="section" className="mt-10 scroll-mt-24" labelledBy="funding-heading">
+          <h2
+            id="funding-heading"
+            className="font-[family-name:var(--font-display)] text-xl text-ink-primary"
+          >
+            Funding
+          </h2>
+          <p className="mt-2 text-sm text-ink-secondary">
+            Live wallet balance and explorer links arrive with platform integration. Until then the raised figure is
+            illustrative.
           </p>
           <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-sm text-zinc-400">Progress</span>
-            <span className="font-mono text-white">
+            <span className="text-sm text-ink-secondary">Progress</span>
+            <span className="text-ink-primary tabular-nums">
               {project.raisedSui.toLocaleString()} / {project.targetSui.toLocaleString()} SUI ({pct}%)
             </span>
           </div>
@@ -102,43 +114,80 @@ export default async function ProjectDetailPage({ params }: Props) {
             />
           </div>
           {project.walletLabel ? (
-            <p className="mt-3 font-mono text-xs text-zinc-500">{project.walletLabel}</p>
+            <p className="mt-3 font-mono text-xs text-ink-muted">{project.walletLabel}</p>
           ) : null}
-          <button
-            type="button"
-            disabled
-            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/10 bg-white/5 px-5 text-sm font-medium text-zinc-500"
-            title="Coming when wallets are wired"
-          >
-            Donate (Phase 2)
-          </button>
-        </section>
+          <div className="mt-6 rounded-xl border border-dashed border-line-default bg-black/20 px-4 py-4">
+            <p className="text-sm text-ink-secondary">
+              Contributions open when this project&apos;s own wallet is wired to the platform. Until then the raised
+              figure above is illustrative, and nothing is being taken from anyone.
+            </p>
+            <button
+              type="button"
+              disabled
+              className="mt-4 inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-xl border border-line-default bg-surface-raised px-5 text-sm font-medium text-ink-muted"
+              title="Contributions open when the project wallet is wired"
+            >
+              Contributions not open yet
+            </button>
+          </div>
+        </CardFrame>
 
         <section className="mt-10">
-          <h2 className="font-[family-name:var(--font-display)] text-xl text-white">Rewards</h2>
-          <p className="mt-2 text-sm text-zinc-400">Types for this project</p>
+          <h2 className="font-[family-name:var(--font-display)] text-xl text-ink-primary">Rewards</h2>
+          <p className="mt-2 text-sm text-ink-secondary">
+            What this project offers, and who fulfils it.
+          </p>
           <div className="mt-3">
-            <RewardIcons types={project.rewardTypes} />
+            <RewardIcons skus={getProjectRewardSkus(project)} />
           </div>
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-line-default">
             <table className="w-full min-w-[520px] text-left text-sm">
-              <thead className="bg-white/5 text-xs uppercase tracking-wide text-zinc-400">
+              <thead className="bg-surface-raised text-xs uppercase tracking-wide text-ink-secondary">
                 <tr>
                   <th className="px-4 py-3">From (SUI)</th>
                   <th className="px-4 py-3">Tier</th>
                   <th className="px-4 py-3">Perks</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-line-default">
                 {project.tiers.map((t) => (
-                  <tr key={t.label} className="bg-white/[0.02]">
-                    <td className="px-4 py-3 font-mono text-white">≥ {t.minSui}</td>
-                    <td className="px-4 py-3 text-zinc-200">{t.label}</td>
-                    <td className="px-4 py-3 text-zinc-400">
-                      <ul className="list-disc pl-4">
-                        {t.perks.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
+                  <tr key={t.label} className="bg-surface-card">
+                    <td className="px-4 py-3 text-ink-primary tabular-nums">≥ {t.minSui}</td>
+                    <td className="px-4 py-3 text-ink-primary">{t.label}</td>
+                    <td className="px-4 py-3">
+                      <ul className="space-y-2">
+                        {t.perks.map((sku) => {
+                          const entry = getRewardEntry(sku);
+                          if (!entry) return null;
+                          const family = getRewardFamily(entry.family);
+                          return (
+                            <li key={sku} className="flex items-start gap-2">
+                              <RewardFamilyIcon
+                                family={entry.family}
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--foundry-accent)]"
+                              />
+                              <span className="min-w-0">
+                                <span className="block text-ink-secondary">{entry.label}</span>
+                                <span className="mt-0.5 block text-xs text-ink-muted">
+                                  {family.label}
+                                  <span aria-hidden> · </span>
+                                  {getIssuerLabel(entry.issuer)}
+                                  {entry.limit ? (
+                                    <>
+                                      <span aria-hidden> · </span>
+                                      {getLimitLabel(entry.limit)}
+                                    </>
+                                  ) : entry.terms ? (
+                                    <>
+                                      <span aria-hidden> · </span>
+                                      {entry.terms}
+                                    </>
+                                  ) : null}
+                                </span>
+                              </span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </td>
                   </tr>
@@ -149,29 +198,29 @@ export default async function ProjectDetailPage({ params }: Props) {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-[family-name:var(--font-display)] text-xl text-white">Why this matters</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-zinc-400">
+          <h2 className="font-[family-name:var(--font-display)] text-xl text-ink-primary">Why this matters</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-ink-secondary">
             {project.whyItMatters.map((w) => (
               <li key={w}>{w}</li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-zinc-500">{project.description}</p>
+          <p className="mt-4 text-sm text-ink-muted">{project.description}</p>
         </section>
 
         <section className="mt-10">
-          <h2 className="font-[family-name:var(--font-display)] text-xl text-white">Milestones</h2>
+          <h2 className="font-[family-name:var(--font-display)] text-xl text-ink-primary">Milestones</h2>
           <ol className="mt-4 space-y-3">
             {project.milestones.map((m) => (
               <li
                 key={m.id}
-                className="flex gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-zinc-300"
+                className="flex gap-3 border-t border-line-default pt-3 text-sm text-ink-secondary"
               >
-                <span className="mt-0.5 font-mono text-[var(--foundry-ember-bright)]" aria-hidden>
+                <span className="mt-0.5 text-[var(--foundry-accent-bright)]" aria-hidden>
                   {m.done ? "✓" : "○"}
                 </span>
                 <div>
-                  <p className="text-white">{m.title}</p>
-                  {m.eta ? <p className="text-xs text-zinc-500">{m.eta}</p> : null}
+                  <p className="text-ink-primary">{m.title}</p>
+                  {m.eta ? <p className="text-xs text-ink-muted">{m.eta}</p> : null}
                 </div>
               </li>
             ))}
@@ -180,13 +229,13 @@ export default async function ProjectDetailPage({ params }: Props) {
 
         {project.team.length > 0 ? (
           <section className="mt-10">
-            <h2 className="font-[family-name:var(--font-display)] text-xl text-white">Team & leads</h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <h2 className="font-[family-name:var(--font-display)] text-xl text-ink-primary">Team & leads</h2>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {project.team.map((m) => (
-                <li key={m.name} className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
-                  <p className="font-medium text-white">{m.name}</p>
-                  <p className="text-sm text-zinc-400">{m.role}</p>
-                  {m.handle ? <p className="mt-1 font-mono text-xs text-zinc-500">{m.handle}</p> : null}
+                <li key={m.name} className="border-t border-line-default pt-3">
+                  <p className="font-medium text-ink-primary">{m.name}</p>
+                  <p className="text-sm text-ink-secondary">{m.role}</p>
+                  {m.handle ? <p className="mt-1 font-mono text-xs text-ink-muted">{m.handle}</p> : null}
                 </li>
               ))}
             </ul>
@@ -194,19 +243,19 @@ export default async function ProjectDetailPage({ params }: Props) {
         ) : null}
 
         <section className="mt-10">
-          <h2 className="font-[family-name:var(--font-display)] text-xl text-white">Transparency</h2>
-          <p className="mt-2 text-sm text-zinc-400">
+          <h2 className="font-[family-name:var(--font-display)] text-xl text-ink-primary">Transparency</h2>
+          <p className="mt-2 text-sm text-ink-secondary">
             Recent transactions and a Sui explorer deep link will appear here once the per-project wallet API is
             connected.
           </p>
-          <div className="mt-4 rounded-xl border border-dashed border-white/15 bg-black/20 px-4 py-8 text-center text-sm text-zinc-500">
+          <div className="mt-4 rounded-xl border border-dashed border-line-default bg-black/20 px-4 py-8 text-center text-sm text-ink-muted">
             No on-chain activity to show yet (Phase 1).
           </div>
         </section>
 
         {project.faqs.length > 0 ? (
           <section className="mt-10">
-            <h2 className="font-[family-name:var(--font-display)] text-xl text-white">FAQs</h2>
+            <h2 className="font-[family-name:var(--font-display)] text-xl text-ink-primary">FAQs</h2>
             <div className="mt-4">
               <FaqAccordion items={project.faqs} />
             </div>
@@ -215,7 +264,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
         {related.length > 0 ? (
           <section className="mt-14">
-            <h2 className="font-[family-name:var(--font-display)] text-xl text-white">Related projects</h2>
+            <h2 className="font-[family-name:var(--font-display)] text-xl text-ink-primary">Related projects</h2>
             <ul className="mt-6 grid gap-6 sm:grid-cols-3">
               {related.map((p) => (
                 <li key={p.slug}>

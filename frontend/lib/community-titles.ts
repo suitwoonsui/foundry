@@ -16,7 +16,7 @@ export const COMMUNITY_TITLES: readonly FoundryTitle[] = [
     name: "Architect of the Forge",
     epithet: "The system bends but does not break where you touched it.",
     description:
-      "For builders who set standards others adopt — reviews, patterns, and mentorship that outlast any one PR.",
+      "For builders who set standards others adopt: reviews, patterns, and mentorship that outlast any one PR.",
     primaryPathSlug: "forge",
     howEarned: "Nomination by core team + peer attestations; reviewed quarterly.",
     shownOn: ["Site profile (future)", "Release notes credits", "NFT credential (later)"],
@@ -26,7 +26,7 @@ export const COMMUNITY_TITLES: readonly FoundryTitle[] = [
     name: "Warden of the Vault",
     epithet: "Runway held steady when the work needed room to breathe.",
     description:
-      "Honors Vault contributors whose support is transparent, patient, and aligned with public milestones — not back-room deals.",
+      "Honors Vault contributors whose support is transparent, patient, and aligned with public milestones, not back-room deals.",
     primaryPathSlug: "vault",
     howEarned: "Acknowledgment when funding unlocked a named milestone; culture fit review.",
     shownOn: ["Project pages (optional opt-in)", "Annual recap"],
@@ -49,7 +49,7 @@ export const COMMUNITY_TITLES: readonly FoundryTitle[] = [
       "For hosts who curate repeatable public runs and mentor others so narrative, cadence, and shipped work stay aligned.",
     primaryPathSlug: "orators",
     howEarned:
-      "Program leads + community feedback after sustained Orators-path depth — not a single spotlight call.",
+      "Program leads + community feedback after sustained Orators-path depth, not a single spotlight call.",
     shownOn: ["Spaces descriptions", "Site /updates bylines"],
   },
   {

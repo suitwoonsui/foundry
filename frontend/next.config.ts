@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
-  // When this app lives inside a monorepo, prefer this package as Turbopack root (avoids picking parent lockfile).
+  // Turbopack is not used by this app yet (see README). If it is turned back on,
+  // keep this root pinned to the package so it never picks up the parent lockfile.
   turbopack: {
     root: path.resolve(process.cwd()),
   },

@@ -1,36 +1,55 @@
 import type { ReactNode } from "react";
-import type { RewardType } from "@/lib/types";
+import { getFamiliesForEntries, resolveRewardEntries } from "@/lib/reward-catalog";
 
-const iconClass = "h-5 w-5 shrink-0 text-[var(--foundry-ember)]";
+const iconClass = "h-5 w-5 shrink-0 text-[var(--foundry-accent)]";
 
-function IconNft({ className }: { className?: string }) {
+/**
+ * One icon per family, not per reward.
+ *
+ * The catalog can grow without a new icon: a family that is not in this map
+ * falls back to the generic mark and keeps its own label, so nothing breaks
+ * when a new kind is registered.
+ */
+function IconAccess({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7z" />
-      <path d="M8 11h8M8 15h5" strokeLinecap="round" />
+      <path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4" />
+      <path d="M10 8l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M14 12H4" strokeLinecap="round" />
     </svg>
   );
 }
 
-function IconTicket({ className }: { className?: string }) {
+function IconItem({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <path d="M4 9V7a2 2 0 012-2h12a2 2 0 012 2v2M4 15v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-      <path d="M4 12h3a2 2 0 012 2v0a2 2 0 002 2h0a2 2 0 002-2v0a2 2 0 012-2h3" strokeLinecap="round" />
+      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" strokeLinejoin="round" />
+      <path d="M4 7.5l8 4.5 8-4.5" />
+      <path d="M12 12v9" />
     </svg>
   );
 }
 
-function IconToken({ className }: { className?: string }) {
+function IconConsumable({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v10M9 10h6M9 14h6" strokeLinecap="round" />
+      <rect x="4" y="5" width="16" height="4" rx="1" />
+      <rect x="4" y="10.5" width="16" height="4" rx="1" />
+      <rect x="4" y="16" width="16" height="3" rx="1" />
     </svg>
   );
 }
 
-function IconBadge({ className }: { className?: string }) {
+function IconPrice({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M20 13l-7 7-9-9V4h7l9 9z" strokeLinejoin="round" />
+      <circle cx="8" cy="8" r="1.25" />
+    </svg>
+  );
+}
+
+function IconRecognition({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
       <path d="M12 3l2.2 4.5L19 8.3l-3.5 3.4.8 4.8L12 14.9 7.7 16.5l.8-4.8L5 8.3l4.8-.8L12 3z" strokeLinejoin="round" />
@@ -38,7 +57,7 @@ function IconBadge({ className }: { className?: string }) {
   );
 }
 
-function IconMixed({ className }: { className?: string }) {
+function IconOther({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
       <circle cx="8" cy="8" r="3" />
@@ -48,34 +67,42 @@ function IconMixed({ className }: { className?: string }) {
   );
 }
 
-const LABELS: Record<RewardType, string> = {
-  NFT: "NFT perks",
-  "Reduced Price": "Reduced price or access",
-  Token: "Token rewards",
-  Title: "Title or role recognition",
-  Mixed: "Mixed rewards",
+const FAMILY_ICONS: Record<string, (props: { className?: string }) => ReactNode> = {
+  access: IconAccess,
+  item: IconItem,
+  consumable: IconConsumable,
+  price: IconPrice,
+  recognition: IconRecognition,
 };
 
-export function RewardIcons({ types }: { types: readonly RewardType[] }) {
-  const map: Record<RewardType, ReactNode> = {
-    NFT: <IconNft className={iconClass} />,
-    "Reduced Price": <IconTicket className={iconClass} />,
-    Token: <IconToken className={iconClass} />,
-    Title: <IconBadge className={iconClass} />,
-    Mixed: <IconMixed className={iconClass} />,
-  };
+/** The icon for a family slug, with a generic mark for anything unnamed. */
+export function RewardFamilyIcon({ family, className }: { family: string; className?: string }) {
+  const Icon = FAMILY_ICONS[family] ?? IconOther;
+  return <Icon className={className} />;
+}
+
+/**
+ * The families a set of rewards falls into, shown as one chip each.
+ *
+ * Takes catalog SKUs rather than labels, so the icon and the label always
+ * come from the same place as the entry itself.
+ */
+export function RewardIcons({ skus }: { skus: readonly string[] }) {
+  const families = getFamiliesForEntries(resolveRewardEntries(skus));
+
+  if (families.length === 0) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-2" role="list" aria-label="Reward types">
-      {types.map((t) => (
+      {families.map((family) => (
         <span
-          key={t}
+          key={family.slug}
           role="listitem"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-2"
-          title={LABELS[t]}
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-line-default bg-surface-raised px-2"
+          title={`${family.label}. ${family.description}`}
         >
-          <span className="sr-only">{LABELS[t]}</span>
-          {map[t]}
+          <span className="sr-only">{family.label}</span>
+          <RewardFamilyIcon family={family.slug} className={iconClass} />
         </span>
       ))}
     </div>

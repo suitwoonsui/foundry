@@ -1,66 +1,61 @@
 import Link from "next/link";
-import { HomeDashboardProjects } from "@/components/home-dashboard-projects";
-import { PillarsPathGrid } from "@/components/pillars-path-grid";
+import { PathsDiagram } from "@/components/paths-diagram";
+import { PRODUCT_FULL_NAME } from "@/lib/brand";
+import { ACTION_ACCENT_CLASSES, ACTION_PRIMARY_CLASSES, MEASURE_STANDARD } from "@/lib/design-tokens";
 
 /**
- * Home intro: identity and commitments (pillars, paths, ranks). Projects live on /projects.
+ * Home hero.
+ *
+ * The left half says what this place is and what it takes to take part. The
+ * right half is the picture of that sentence: you at the centre, the seven
+ * paths around you, a spoke to each one.
+ *
+ * The funding state used to be here, as a panel of numbers on the right. It
+ * sits on top of the projects now, where it summarises the thing it is about,
+ * and the hero keeps the one picture that says what the place is. Two funding
+ * statements in the first screen was one too many: the paragraph on the left
+ * already says that funding is one of seven ways to take part, and the wheel
+ * next to it shows the same seven.
  */
 export function FoundryHomeHero() {
   return (
-    <>
-    <div className="border-b border-white/10 bg-gradient-to-b from-[var(--foundry-ember)]/10 via-black/40 to-transparent">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <p className="text-sm uppercase tracking-[0.2em] text-[var(--foundry-ember-bright)]">Community Foundry</p>
-        <h1 className="mt-3 max-w-4xl font-[family-name:var(--font-display)] text-3xl text-white sm:text-4xl lg:text-5xl">
-          Where your commitments meet the work
-        </h1>
-        <p className="mt-5 max-w-3xl text-lg text-zinc-300">
-          The Foundry is as much about <strong className="font-medium text-white">who you are here</strong>—the paths you
-          walk and the recognition you earn—as it is about{" "}
-          <strong className="font-medium text-white">backing projects</strong>. Seven pillars, seven ways to show up; each
-          path has ranks earned over time, not bought for status.
-        </p>
-        <p className="mt-4 max-w-3xl text-sm text-zinc-500">
-          Explore every path below, then dive into{" "}
-          <Link
-            href="/paths"
-            className="font-medium text-[var(--foundry-ember-bright)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-ember)]"
-          >
-            how paths and ranks work
-          </Link>
-          ,{" "}
-          <Link
-            href="/titles"
-            className="font-medium text-[var(--foundry-ember-bright)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-ember)]"
-          >
-            My titles
-          </Link>
-          , or{" "}
-          <Link
-            href="/projects"
-            className="font-medium text-[var(--foundry-ember-bright)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-ember)]"
-          >
-            browse projects to fund
-          </Link>
-          .
-        </p>
-
-        <section className="mt-12" aria-labelledby="pillars-grid-heading">
-          <h2 id="pillars-grid-heading" className="font-[family-name:var(--font-display)] text-xl text-white sm:text-2xl">
-            Seven pillars — seven paths
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-            Each path is an identity lane (full names and ranks on each path’s page).{" "}
-            <strong className="font-medium text-zinc-300">The Hearth</strong> sits in the center—everyone who lives in what
-            we ship. On small screens, scroll the row sideways.
+    <div className="border-b border-line-default bg-gradient-to-b from-[var(--foundry-accent)]/10 via-black/40 to-transparent">
+      <div className={`${MEASURE_STANDARD} grid gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16`}>
+        <div className="lg:col-span-7">
+          <p className="text-sm uppercase tracking-[0.2em] text-[var(--foundry-accent-bright)]">
+            {PRODUCT_FULL_NAME}
           </p>
-          <div className="mt-8">
-            <PillarsPathGrid />
+          <h1 className="mt-3 max-w-2xl font-[family-name:var(--font-display)] text-2xl text-ink-primary sm:text-3xl">
+            Back the work you want to see built
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-ink-secondary">
+            Every project here has its own wallet, its own milestones and its own path. Funding is one of seven
+            ways to take part, equal to the others, and every contribution is verifiable on chain.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/projects"
+              className={`${ACTION_ACCENT_CLASSES} px-5`}
+            >
+              Browse what is funding
+            </Link>
+            <Link
+              href="/paths"
+              className={`${ACTION_PRIMARY_CLASSES} border border-line-default px-5`}
+            >
+              How the seven paths work
+            </Link>
           </div>
-        </section>
+        </div>
+
+        <div className="lg:col-span-5">
+          <p className="text-eyebrow font-semibold uppercase tracking-[0.18em] text-ink-muted">
+            Seven ways to show up
+          </p>
+          <PathsDiagram />
+        </div>
       </div>
     </div>
-    <HomeDashboardProjects />
-    </>
   );
 }

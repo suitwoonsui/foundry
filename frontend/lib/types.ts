@@ -18,8 +18,6 @@ export type ProjectStatus =
   | "Paused"
   | "Complete";
 
-export type RewardType = "NFT" | "Reduced Price" | "Token" | "Title" | "Mixed";
-
 export type FundingGoalBand = "<1k" | "1k-5k" | "5k-25k" | "25k+";
 
 export type TimelineBand = "Sprint" | "Short" | "Medium" | "Long";
@@ -28,10 +26,19 @@ export type ImpactArea = "Growth" | "Revenue" | "Community" | "Tech" | "Brand";
 
 export type RiskLevel = "Low" | "Medium" | "High";
 
+/**
+ * A registered reward, by its catalog SKU.
+ *
+ * The SKU resolves through `lib/reward-catalog.ts`. It is a plain string on
+ * purpose: the catalog is data, and a tier names what it grants instead of
+ * describing it in prose it could get wrong.
+ */
+export type RewardSku = string;
+
 export interface FundingTier {
   readonly minSui: number;
   readonly label: string;
-  readonly perks: readonly string[];
+  readonly perks: readonly RewardSku[];
 }
 
 export interface Milestone {
@@ -47,11 +54,16 @@ export interface TeamMember {
   readonly handle?: string;
 }
 
-/** One step on a path’s recognition ladder — earned, not purchased. */
+/** One step on a path's recognition ladder. Earned, not purchased. */
 export interface PathRecognitionLevel {
   readonly id: string;
   readonly name: string;
   readonly summary: string;
+  /**
+   * Optional “steps within a rank” (I/II/III) to show steady progress
+   * without inflating the number of ranks.
+   */
+  readonly sublevels?: readonly { id: string; name: string; summary: string }[];
 }
 
 /**
@@ -94,7 +106,6 @@ export interface FoundryProject {
   readonly description: string;
   readonly category: ProjectCategory;
   readonly status: ProjectStatus;
-  readonly rewardTypes: readonly RewardType[];
   readonly tags: readonly string[];
   readonly impact: ImpactArea;
   readonly risk: RiskLevel;

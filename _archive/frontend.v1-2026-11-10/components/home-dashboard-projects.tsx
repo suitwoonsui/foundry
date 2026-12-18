@@ -33,7 +33,7 @@ export function HomeDashboardProjects() {
                 Projects at a glance
               </h2>
               <p className="mt-2 text-sm text-zinc-400">
-                Highlights under the pillars—where paths meet the work that still needs fuel. Open any card for
+                Highlights under the pillars, where paths meet the work that still needs fuel. Open any card for
                 milestones, tiers, and (soon) live wallets.
               </p>
             </div>
@@ -57,7 +57,7 @@ export function HomeDashboardProjects() {
               </dd>
             </div>
             <div className="col-span-2 rounded-lg border border-white/5 bg-black/20 px-4 py-3 sm:col-span-1">
-              <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">Carousel</dt>
+              <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">Showing</dt>
               <dd className="mt-1 text-sm text-zinc-300">
                 All {carouselProjects.length} projects <span className="text-zinc-600">·</span>{" "}
                 <span className="text-zinc-500">momentum order · filter on the hub</span>

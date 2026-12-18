@@ -11,6 +11,14 @@ frontend/.vercel/
 frontend/.env
 frontend/.env.*
 !frontend/.env.example
+backend/node_modules/
+backend/.next/
+backend/out/
+backend/build/
+backend/.vercel/
+backend/.env
+backend/.env.*
+!backend/.env.example
 
 # Debug / tooling
 npm-debug.log*
@@ -20,3 +28,7 @@ yarn-error.log*
 
 # TypeScript
 frontend/*.tsbuildinfo
+
+# Python tooling
+__pycache__/
+*.pyc

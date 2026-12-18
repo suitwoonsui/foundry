@@ -1,0 +1,308 @@
+{
+  "snapshot": "frontend.v1-2026-11-10",
+  "created": "2026-11-10T23:54:35-05:00",
+  "source": "C:\\Users\\TheCe\\Storage\\shootergame\\apps\\foundry\\frontend",
+  "excluded_directories": [
+    ".git",
+    ".next",
+    ".turbo",
+    ".vercel",
+    "_archive",
+    "build",
+    "coverage",
+    "node_modules",
+    "out"
+  ],
+  "excluded_file_patterns": [
+    "*.pyc",
+    "*.tsbuildinfo",
+    ".DS_Store"
+  ],
+  "file_count": 55,
+  "total_bytes": 405639,
+  "verification": "sha256 per file, byte-for-byte",
+  "git": {
+    "repo": "C:\\Users\\TheCe\\Storage\\shootergame\\apps\\foundry",
+    "head": "cc2f1809682b40cfcc7da3e8871b9b52e17d58ff",
+    "branch": "main",
+    "working_tree_changes": 31,
+    "captured_uncommitted_state": true
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 480,
+      "sha256": "207e265ff4901f9ad9f96d8ce08530e04f9fc600815472a66d0a446096d654cd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3316,
+      "sha256": "310200d00cb1ebfb663b574d28c60d1591a01f9fc478520d8c47a19873eae2c7"
+    },
+    {
+      "path": "app/about/page.tsx",
+      "bytes": 3298,
+      "sha256": "a0f694a50ce3c3d1c6c6d2aa0a5cf53a4564632031091b4cfabf1b05e133ef39"
+    },
+    {
+      "path": "app/api/config/route.ts",
+      "bytes": 1750,
+      "sha256": "1a5feb3456cec2db7fd781ee6e70a219bb7759a4cab455aa81b8981ceacea9a9"
+    },
+    {
+      "path": "app/favicon.ico",
+      "bytes": 25931,
+      "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932"
+    },
+    {
+      "path": "app/globals.css",
+      "bytes": 1326,
+      "sha256": "44635f2ab84ab62d437ca17eba149e7e07a8eed420982243842dd49d0639944e"
+    },
+    {
+      "path": "app/layout.tsx",
+      "bytes": 893,
+      "sha256": "d23dff6e78bea2c4b569de895996c55d57a99fd78b9b5c6317e00b7649a0fbf1"
+    },
+    {
+      "path": "app/p/[slug]/page.tsx",
+      "bytes": 10056,
+      "sha256": "c46ad24316b649fe29a810460f3d487ec5eaf23268224b3ecf20e147b9deea83"
+    },
+    {
+      "path": "app/page.tsx",
+      "bytes": 595,
+      "sha256": "0ec08919715cd405397adb9dc7bd6d5131dfa6a1997a6289122cccda74111c9a"
+    },
+    {
+      "path": "app/paths/[slug]/page.tsx",
+      "bytes": 4712,
+      "sha256": "85e30c6a5f2bb75283e9102933307d520a059207ca99d534379c31ba44e563f9"
+    },
+    {
+      "path": "app/paths/page.tsx",
+      "bytes": 2927,
+      "sha256": "cbbc7e8419f989903bdf0a1d18d9e780b1668db7717d0291a76e732087a76f15"
+    },
+    {
+      "path": "app/projects/page.tsx",
+      "bytes": 460,
+      "sha256": "5cb3cb91d838d9a6f9ab5b67111c8b694c3113269177e25dadabe1534883314a"
+    },
+    {
+      "path": "app/titles/[slug]/page.tsx",
+      "bytes": 1090,
+      "sha256": "83bc9b7c2cf814df9c21b5938bd2e83b1bbd7e32ef685d7e213a05a8301290a7"
+    },
+    {
+      "path": "app/titles/page.tsx",
+      "bytes": 2899,
+      "sha256": "2e42686380cbe9bbd46653e186ab90fe70dbb1128670410042c6dc3511bf18f1"
+    },
+    {
+      "path": "app/updates/page.tsx",
+      "bytes": 996,
+      "sha256": "1d55446fb6eaab96210d31f3d4e0d539b9d82fb6c200686f5fd1f7cc0b5ea7af"
+    },
+    {
+      "path": "components/community-home-strip.tsx",
+      "bytes": 3427,
+      "sha256": "c20cff8dae6efe6ed682b8d75406afa5cc4a0c79b5194c0890b2ac7def42f9d7"
+    },
+    {
+      "path": "components/faq-accordion.tsx",
+      "bytes": 1597,
+      "sha256": "8bea7376ff9dce192eb3dd5ab571d97beb36be6064457c108811aa9769a96c0f"
+    },
+    {
+      "path": "components/foundry-home-hero.tsx",
+      "bytes": 3058,
+      "sha256": "70edfd2911a985a322f21de8e8d2712c51b25bde4aef49f2168aff833783faa4"
+    },
+    {
+      "path": "components/home-dashboard-projects.tsx",
+      "bytes": 3633,
+      "sha256": "f8ed041a007cda165857dba958545612eb2c717c3c68f730a6fe19876af085f6"
+    },
+    {
+      "path": "components/home-project-carousel.tsx",
+      "bytes": 7963,
+      "sha256": "a2a59748726ece1b997d8995193682a7205723161e6c8ecd549fc40760f5d9b4"
+    },
+    {
+      "path": "components/home-recognition-strip.tsx",
+      "bytes": 3572,
+      "sha256": "9d8df7630f18aed8fd6b20e9e6bb5b9c4820430fda5aee27fb789c1a76eed2c8"
+    },
+    {
+      "path": "components/honorific-deep-link-redirect.tsx",
+      "bytes": 752,
+      "sha256": "97dd9f5b8b46a39a8719cb688dba0a4ee1506f3c93e60b02ded949f091d00e1c"
+    },
+    {
+      "path": "components/honorific-section.tsx",
+      "bytes": 1349,
+      "sha256": "89a743e52889f50ab8d0199e9e13d68a53d5ad56a45512e91a1b4d12ab2087bb"
+    },
+    {
+      "path": "components/path-card.tsx",
+      "bytes": 1703,
+      "sha256": "bbeb68b8f3656d80f4031806e4e3cd592d684996791d2071f55fdaf2bf859aba"
+    },
+    {
+      "path": "components/path-cards-grid.tsx",
+      "bytes": 2339,
+      "sha256": "bf4b9294fa07e4252a5d89fb23ce0f92406fb347e4c3bfc8e041f699a113f2fe"
+    },
+    {
+      "path": "components/pillars-path-grid.tsx",
+      "bytes": 2862,
+      "sha256": "20633ccb6e61014054e31d71ba7cbc74431a87b3bfb3485d1f5cb3bd504473b2"
+    },
+    {
+      "path": "components/project-card.tsx",
+      "bytes": 5083,
+      "sha256": "d1079fb0f6a450d2182fac4f3a7cec2596027ec8e5854b64bc85e8230a23b64d"
+    },
+    {
+      "path": "components/project-hub.tsx",
+      "bytes": 8843,
+      "sha256": "ab5cf84f843b7504fed22f314fecc10c29355bae659a455d2e25f23c7502b302"
+    },
+    {
+      "path": "components/project-path-accent-bg.tsx",
+      "bytes": 1189,
+      "sha256": "5536cbebc84758b843cc2716cfe6d4c2352934911444c2138dade7a25f263693"
+    },
+    {
+      "path": "components/reward-icons.tsx",
+      "bytes": 2951,
+      "sha256": "7643c68f2a8c17a4292b218777b69176a1fde466c754baf5657ff741a5bc6cdb"
+    },
+    {
+      "path": "components/site-footer.tsx",
+      "bytes": 591,
+      "sha256": "96d62b8337c3eee8332640e2883c56be30e5f99aa088cb8bd0ea5d73eae720d6"
+    },
+    {
+      "path": "components/site-header.tsx",
+      "bytes": 1985,
+      "sha256": "f3866bbe047978d7b74d8f94fe3f843f7b5e79b03e941a992b6ee10168d8e469"
+    },
+    {
+      "path": "components/site-shell.tsx",
+      "bytes": 402,
+      "sha256": "6291bf67fe1a5c4fa954b3826e3f898fbd0911c435715502118938bca69b91aa"
+    },
+    {
+      "path": "components/wallet-connect-button.tsx",
+      "bytes": 6500,
+      "sha256": "18bc1919917be6ea5ba0d391d6d7996e937822722668276f50b9860206817439"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "bytes": 291,
+      "sha256": "57d09896683a4e252580350cfaf70ddca70b35d55a60bb3199612f939782b132"
+    },
+    {
+      "path": "lib/community-titles.ts",
+      "bytes": 4350,
+      "sha256": "eacef54f348b0fbd2117ab947f136b369a51e0ab2efe09f22520c50bacf7cf70"
+    },
+    {
+      "path": "lib/contribution-paths.ts",
+      "bytes": 15267,
+      "sha256": "b0038c834dbdd1e5b92c88d3cebaafacc75f5c109a65cb9b4be4fe7040b5d86a"
+    },
+    {
+      "path": "lib/funding-lanes.ts",
+      "bytes": 874,
+      "sha256": "a0e6d8ff798247083d6281f3da404a59e2b1277b3066200e785e12f8da4550b1"
+    },
+    {
+      "path": "lib/mock-user.ts",
+      "bytes": 912,
+      "sha256": "0629b5bdc4249316cb79b0ad89874d2463b9307de328c4fa335484142fd71b83"
+    },
+    {
+      "path": "lib/path-accents.ts",
+      "bytes": 3535,
+      "sha256": "bc4bdb47d196c4d73f7d8b6e32cafe8c7eb9416772bdac63b0c255175f4a4359"
+    },
+    {
+      "path": "lib/projects.ts",
+      "bytes": 10467,
+      "sha256": "b2f77bab0a293dfa3c65ae25a75628a89f533bc8b6c3c64fb4e2800225ebf517"
+    },
+    {
+      "path": "lib/types.ts",
+      "bytes": 3521,
+      "sha256": "96944eaa95b5d897d60cb03688e76d4c6cfad728750eab292c3170616e690a97"
+    },
+    {
+      "path": "next-env.d.ts",
+      "bytes": 251,
+      "sha256": "7ad303e40d4fddf44f156129e397511953a71481c5cfd86b1862649aaaf240cc"
+    },
+    {
+      "path": "next.config.ts",
+      "bytes": 758,
+      "sha256": "5f73ba355af83d1f3567a6c8713229f03f4fcad92ec88ec8f119af51e5b8da98"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 228837,
+      "sha256": "6117f06b5fd8b9682694c16f8aae923c998e0cd1d50727fbbd5607ab8c9f8484"
+    },
+    {
+      "path": "package.json",
+      "bytes": 590,
+      "sha256": "ffcaf89d7ae526d68dbe5f33278a4d8a5641e3669927bafd76c43233f67e8d32"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "bytes": 333,
+      "sha256": "205a2db9973231d42e81d1ed6393f6682ac43a6164887f203e901d9987ca9ede"
+    },
+    {
+      "path": "public/file.svg",
+      "bytes": 391,
+      "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+    },
+    {
+      "path": "public/globe.svg",
+      "bytes": 1035,
+      "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+    },
+    {
+      "path": "public/next.svg",
+      "bytes": 1375,
+      "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+    },
+    {
+      "path": "public/vercel.svg",
+      "bytes": 128,
+      "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+    },
+    {
+      "path": "public/window.svg",
+      "bytes": 385,
+      "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+    },
+    {
+      "path": "scripts/apply_copy_fixes.py",
+      "bytes": 6339,
+      "sha256": "1defee6437a01528dcf15044dc73b459f9e2026d59d2c462a17d9311a4874a38"
+    },
+    {
+      "path": "scripts/archive_before_change.py",
+      "bytes": 4758,
+      "sha256": "0a42b16db0387dd852bff5352d394e1a0408fd0e18c91d28e71eb1e4a84d20dc"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 714,
+      "sha256": "a8da8e61f3fee30f2c5957c5bb82f7a4598f129aaea12e101741a939f3d79608"
+    }
+  ]
+}

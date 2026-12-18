@@ -1,12 +1,48 @@
 @import "tailwindcss";
 
+/*
+ * The archived pre-rebuild copies are not part of the build. Without this they
+ * are scanned for class names and their utilities are generated for a site that
+ * no longer exists.
+ */
+@source not "../_archive";
+
 :root {
   --foundry-void: #0c0b09;
-  --foundry-ember: #c45c2a;
-  --foundry-ember-bright: #e8a06a;
-  --foundry-gold: #d4a574;
+
+  /*
+   * The app accent.
+   *
+   * The token is named for its level, not for its colour, so the rebrand can
+   * change the value without touching a call site. The value is rust, at 6.9
+   * degrees of hue, which clears every one of the seven pillar hues by at
+   * least 15 degrees. The copper this replaced sat at 19.5 degrees, five
+   * degrees from the Hearth pillar, so a Hearth project card showed an ember
+   * hover border and an orange ring at the same time.
+   */
+  --foundry-accent: #bc3a29;
+  --foundry-accent-bright: #e88073;
+
   --background: var(--foundry-void);
-  --foreground: #e7e5e4;
+  --foreground: #f4f4f5;
+
+  /*
+   * The grain layer.
+   *
+   * The page background was a flat dark field, and a flat field reads as a
+   * screen rather than as a surface. The grain is a fine, monochrome noise
+   * tile that sits behind the content and removes that flatness.
+   *
+   * It was judged against the plain version rather than assumed. Three
+   * strengths were tried on the page background: at three and a half percent
+   * it was invisible, at seven percent it was barely there, and at eighteen
+   * percent it reads as a material without touching the text or the cards,
+   * because it is painted behind them and not over them.
+   *
+   * The plain version is one variable away. Set this to none and the page is
+   * flat again.
+   */
+  --foundry-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -15,9 +51,67 @@
   --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * The design tokens.
+ *
+ * One type ramp, three ink tiers, three surface tiers and three line tiers.
+ * Every ink tier clears 4.5:1 against every surface tier, which is checked by
+ * `scripts/check-design-tokens.mjs` on every run.
+ */
+@theme {
+  /*
+   * Type ramp: 12, 14, 16, 20, 24, 32, 48, plus 56 for the one display size
+   * and an 11px eyebrow that is only ever used for uppercase labels. The
+   * namespace is reset first so no size outside the ramp survives.
+   */
+  --text-*: initial;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.5rem;
+  --text-4xl--line-height: 1.05;
+
+  /* Ink tiers. Text only. Every one clears 4.5:1 on every surface tier. */
+  --color-ink-primary: #f4f4f5;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #8f8f97;
+
+  /* Surface tiers: the page, a card, and a raised surface above a card. */
+  --color-surface-page: #0c0b09;
+  --color-surface-card: #131210;
+  --color-surface-raised: #1b1a18;
+
+  /* Line tiers. Decoration only, never text. */
+  --color-line-subtle: rgba(255, 255, 255, 0.06);
+  --color-line-default: rgba(255, 255, 255, 0.1);
+  --color-line-strong: rgba(255, 255, 255, 0.2);
+}
+
 body {
-  background: radial-gradient(1200px 600px at 20% -10%, rgba(196, 92, 42, 0.12), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(212, 165, 116, 0.08), transparent 50%), var(--background);
+  background: radial-gradient(
+      1200px 600px at 20% -10%,
+      color-mix(in srgb, var(--foundry-accent) 12%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 500px at 100% 0%,
+      color-mix(in srgb, var(--foundry-accent-bright) 8%, transparent),
+      transparent 50%
+    ),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
 }
@@ -26,7 +120,44 @@ code {
   font-family: ui-monospace, monospace;
 }
 
-/* Dual-pillar project cards: slow gradient drift (respect reduced motion). */
+/*
+ * The card surface.
+ *
+ * Depth is two cues, not one. The drop shadow lifts the card off the page and
+ * the inner top highlight makes a dark surface read as a physical panel
+ * rather than a flat rectangle. Every card type shares this treatment, so no
+ * card is louder than another because of its shell.
+ */
+.card-highlight {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 25%,
+    rgba(255, 255, 255, 0.14) 75%,
+    transparent 100%
+  );
+}
+
+/*
+ * The page surface.
+ *
+ * The shell owns the page background, so the grain sits behind the content
+ * rather than over it. It is a background image on the shell, not an overlay,
+ * so it never lands on a heading, a card or a number.
+ */
+.foundry-shell {
+  background-color: var(--foundry-void);
+  background-image: var(--foundry-grain);
+}
+
+/*
+ * The motion rule.
+ *
+ * Motion marks something that is live or changing, and nothing else moves on
+ * its own. The gradient drift on a dual-path card used to run on every card
+ * that happened to sit on two pillars, which made two of six cards look
+ * broken. It now runs only while the project is live.
+ */
 .project-path-accent-dual-animate {
   background-size: 220% 220%;
 }
@@ -50,5 +181,29 @@ code {
   }
   50% {
     background-position: 100% 58%;
+  }
+}
+
+/*
+ * The skeleton pulse.
+ *
+ * A placeholder that breathes tells the visitor the page is still working. The
+ * motion is a slow fade rather than a slide, because a loading block should
+ * not imply that it is going somewhere. It runs only when the visitor has not
+ * asked for less motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-pulse {
+    animation: skeleton-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.85;
   }
 }

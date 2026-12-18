@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --foundry-void: #0c0b09;
+  --foundry-ember: #c45c2a;
+  --foundry-ember-bright: #e8a06a;
+  --foundry-gold: #d4a574;
+  --background: var(--foundry-void);
+  --foreground: #e7e5e4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(196, 92, 42, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(212, 165, 116, 0.08), transparent 50%), var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+code {
+  font-family: ui-monospace, monospace;
+}
+
+/* Dual-pillar project cards: slow gradient drift (respect reduced motion). */
+.project-path-accent-dual-animate {
+  background-size: 220% 220%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-path-accent-dual-animate {
+    animation: project-path-accent-pan 14s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-path-accent-dual-animate {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes project-path-accent-pan {
+  0%,
+  100% {
+    background-position: 0% 42%;
+  }
+  50% {
+    background-position: 100% 58%;
+  }
+}

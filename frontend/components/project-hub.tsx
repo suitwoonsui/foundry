@@ -2,7 +2,10 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import type { FoundryProject, ProjectCategory, ProjectStatus } from "@/lib/types";
+import { getProjectRewardEntries } from "@/lib/projects";
+import { MEASURE_STANDARD } from "@/lib/design-tokens";
 import { ProjectCard } from "./project-card";
+import { RewardLegend } from "./reward-legend";
 
 type SortKey = "recent" | "fundingPct" | "fundingLeft" | "trending";
 
@@ -25,7 +28,7 @@ function matchesSearch(project: FoundryProject, q: string): boolean {
     project.shortGoal,
     project.description,
     ...project.tags,
-    ...project.rewardTypes,
+    ...getProjectRewardEntries(project).flatMap((e) => [e.label, e.summary, e.family]),
     ...project.team.map((t) => `${t.name} ${t.role} ${t.handle ?? ""}`),
   ]
     .join(" ")
@@ -93,16 +96,23 @@ export function ProjectHub({ initialProjects }: { initialProjects: readonly Foun
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className={`${MEASURE_STANDARD} py-10`}>
       <div className="max-w-2xl">
-        <p className="text-sm uppercase tracking-[0.2em] text-[var(--foundry-ember-bright)]">Projects</p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl text-white sm:text-3xl">
+        <p className="text-sm uppercase tracking-[0.2em] text-[var(--foundry-accent-bright)]">Projects</p>
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl text-ink-primary sm:text-2xl">
           Fund the initiatives you believe in
         </h2>
-        <p className="mt-3 text-sm text-zinc-400">
-          Each project has its own lane—mission, milestones, and (soon) a dedicated Sui wallet for transparent progress.
+        <p className="mt-3 text-sm text-ink-secondary">
+          Each project has its own lane: mission, milestones, and (soon) a dedicated Sui wallet for transparent progress.
           One way to commit among many; your path and ranks matter just as much.
         </p>
+        <p className="mt-3 text-sm text-ink-muted">
+          Funding figures are illustrative until each project&apos;s own wallet is wired to the platform.
+        </p>
+      </div>
+
+      <div className="mt-8">
+        <RewardLegend />
       </div>
 
       <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -116,19 +126,19 @@ export function ProjectHub({ initialProjects }: { initialProjects: readonly Foun
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, tags, rewards…"
-            className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-sm text-white placeholder:text-zinc-500 focus:border-[var(--foundry-ember)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--foundry-ember)]/40"
+            className="h-12 w-full rounded-xl border border-line-default bg-surface-raised px-4 text-sm text-ink-primary placeholder:text-ink-muted focus:border-[var(--foundry-accent)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--foundry-accent)]/40"
             autoComplete="off"
           />
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <label htmlFor="foundry-sort" className="text-sm text-zinc-400">
+          <label htmlFor="foundry-sort" className="text-sm text-ink-secondary">
             Sort
           </label>
           <select
             id="foundry-sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="h-12 min-h-[44px] rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white focus:border-[var(--foundry-ember)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--foundry-ember)]/40"
+            className="h-12 min-h-[44px] rounded-xl border border-line-default bg-surface-raised px-3 text-sm text-ink-primary focus:border-[var(--foundry-accent)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--foundry-accent)]/40"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.key} value={o.key} className="bg-zinc-900">
@@ -140,7 +150,7 @@ export function ProjectHub({ initialProjects }: { initialProjects: readonly Foun
       </div>
 
       <section className="mt-8" aria-labelledby="filter-categories">
-        <h2 id="filter-categories" className="text-sm font-medium text-zinc-300">
+        <h2 id="filter-categories" className="text-sm font-medium text-ink-primary">
           Category
         </h2>
         <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
@@ -151,10 +161,10 @@ export function ProjectHub({ initialProjects }: { initialProjects: readonly Foun
                 key={c}
                 type="button"
                 onClick={() => toggleCategory(c)}
-                className={`min-h-[44px] rounded-full border px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-ember)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--foundry-void)] ${
+                className={`min-h-[44px] rounded-full border px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--foundry-void)] ${
                   on
-                    ? "border-[var(--foundry-ember)]/60 bg-[var(--foundry-ember)]/15 text-[var(--foundry-ember-bright)]"
-                    : "border-white/10 bg-white/5 text-zinc-300 hover:border-white/20"
+                    ? "border-[var(--foundry-accent)]/60 bg-[var(--foundry-accent)]/15 text-[var(--foundry-accent-bright)]"
+                    : "border-line-default bg-surface-raised text-ink-secondary hover:border-line-strong"
                 }`}
                 aria-pressed={on}
               >
@@ -166,7 +176,7 @@ export function ProjectHub({ initialProjects }: { initialProjects: readonly Foun
       </section>
 
       <section className="mt-6" aria-labelledby="filter-status">
-        <h2 id="filter-status" className="text-sm font-medium text-zinc-300">
+        <h2 id="filter-status" className="text-sm font-medium text-ink-primary">
           Status
         </h2>
         <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filter by status">
@@ -177,10 +187,10 @@ export function ProjectHub({ initialProjects }: { initialProjects: readonly Foun
                 key={s}
                 type="button"
                 onClick={() => toggleStatus(s)}
-                className={`min-h-[44px] rounded-full border px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-ember)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--foundry-void)] ${
+                className={`min-h-[44px] rounded-full border px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--foundry-void)] ${
                   on
-                    ? "border-[var(--foundry-ember)]/60 bg-[var(--foundry-ember)]/15 text-[var(--foundry-ember-bright)]"
-                    : "border-white/10 bg-white/5 text-zinc-300 hover:border-white/20"
+                    ? "border-[var(--foundry-accent)]/60 bg-[var(--foundry-accent)]/15 text-[var(--foundry-accent-bright)]"
+                    : "border-line-default bg-surface-raised text-ink-secondary hover:border-line-strong"
                 }`}
                 aria-pressed={on}
               >
@@ -195,22 +205,22 @@ export function ProjectHub({ initialProjects }: { initialProjects: readonly Foun
         <button
           type="button"
           onClick={clearFilters}
-          className="text-sm text-zinc-400 underline-offset-4 hover:text-white hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-ember)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--foundry-void)]"
+          className="text-sm text-ink-secondary underline-offset-4 hover:text-ink-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--foundry-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--foundry-void)]"
         >
           Clear filters
         </button>
-        <span className="text-sm text-zinc-500">
+        <span className="text-sm text-ink-muted">
           {filtered.length} project{filtered.length === 1 ? "" : "s"}
         </span>
       </div>
 
       {filtered.length === 0 ? (
         <div
-          className="mt-10 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-16 text-center"
+          className="mt-10 rounded-2xl border border-dashed border-line-default bg-surface-card px-6 py-16 text-center"
           role="status"
         >
-          <p className="text-lg text-white">No projects match your filters.</p>
-          <p className="mt-2 text-sm text-zinc-400">Try fewer filters or clear search.</p>
+          <p className="text-lg text-ink-primary">No projects match your filters.</p>
+          <p className="mt-2 text-sm text-ink-secondary">Try fewer filters or clear search.</p>
         </div>
       ) : (
         <ul className="mt-10 grid gap-6 sm:grid-cols-2">

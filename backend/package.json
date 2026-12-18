@@ -1,0 +1,33 @@
+{
+  "name": "aqueduct-foundry-backend",
+  "version": "1.0.0",
+  "description": "Backend API service for Aqueduct Foundry - wallet connect + platform proxy",
+  "private": true,
+  "scripts": {
+    "dev": "node ./node_modules/next/dist/bin/next dev -p 3002",
+    "dev:clean": "node -e \"try{require('node:fs').rmSync('.next',{recursive:true,force:true})}catch(e){}\" && node ./node_modules/next/dist/bin/next dev -p 3002",
+    "build": "node ./node_modules/next/dist/bin/next build",
+    "start": "node ./node_modules/next/dist/bin/next start -p 3002",
+    "lint": "node ./node_modules/next/dist/bin/next lint",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit -p tsconfig.typecheck.json"
+  },
+  "dependencies": {
+    "@mysten/sui": "^1.44.0",
+    "bech32": "^2.0.0",
+    "next": "^15.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.1.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
